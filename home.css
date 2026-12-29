@@ -28,6 +28,7 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 42px;
     -webkit-text-size-adjust: 100%;
 }
 
@@ -177,6 +178,25 @@ p {
     background: rgba(255, 252, 248, .96);
     backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--line);
+}
+
+/* Phone number strip above the header, on every page */
+.call-bar {
+    background: var(--ink);
+    text-align: center;
+}
+
+.call-bar a {
+    display: block;
+    padding: 9px 16px;
+    color: #faf5ee;
+    font-size: 1rem;
+    line-height: 1.5;
+    text-decoration: none;
+}
+
+.call-bar a:hover strong {
+    text-decoration: underline;
 }
 
 .header-inner {
@@ -2017,4 +2037,10 @@ p {
 
 .partner-note {
     margin-top: 14px;
+}
+
+/* Links in the bottom footer line stay on one line and easy to read */
+.footer .footer-bottom a {
+    display: inline;
+    opacity: 1;
 }
