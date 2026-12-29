@@ -215,7 +215,9 @@
                         method="POST">
                         <input type="hidden" name="_subject" id="req-subject" value="New free call request" />
                         <input type="hidden" name="_template" value="table" />
-                        <input type="hidden" name="_captcha" value="false" />
+                        <!-- Keep FormSubmit's robot check on: it does not send the automatic email without it. -->
+                        <input type="hidden" name="_autoresponse" id="req-reply"
+                            value="Thank you for reaching out to Red Desert Check-In. I have your request and will call you the same or next business day. My call may come from a number you don't recognize, so please pick up. If someone may be hurt or in danger, call 911. Jenell, Red Desert Check-In" />
                         <input type="hidden" name="_next" value="https://reddesertcheckin.com/thankyou.html" />
                         <input type="hidden" name="Asked about" id="req-service" value="General" />
                         <input type="text" name="_honey" class="req-honey" tabindex="-1" autocomplete="off"
@@ -232,6 +234,11 @@
                                     inputmode="tel" />
                             </label>
                         </div>
+
+                        <label class="field">Email
+                            <input type="email" name="email" required maxlength="254" autocomplete="email" />
+                            <span class="hint">You will get an email confirming your request.</span>
+                        </label>
 
                         <label class="field">City
                             <select name="City" required>
@@ -285,6 +292,7 @@
                         <div class="actions">
                             <button class="btn btn-primary" type="submit" id="req-btn">Request a Free 15-Min Call</button>
                         </div>
+                        <p class="hint">The next screen may ask you to check a box to show you are not a robot.</p>
                         <p class="hint">By sending this, you agree to be contacted about your request. A request is not
                             a confirmed appointment. <a href="privacy.html">Privacy Policy</a></p>
                     </form>
@@ -390,9 +398,16 @@
                 }
                 msg.textContent = '';
                 document.getElementById('req-subject').value = 'Free call request: ' + form.elements.Name.value.trim();
+                var when = form.elements['Best time'].value;
+                document.getElementById('req-reply').value = 'Hi ' + form.elements.Name.value.trim() + ', thank you for reaching out to Red Desert Check-In. I have your request for a free 15-minute call. ' +
+                    'Day: ' + day.value + '. Time: ' + when + '. ' +
+                    'On the call, you tell me what is going on, and I tell you what might help, what it costs, and whether a visit makes sense. ' +
+                    'My call may come from a number you don\'t recognize, so please pick up. ' +
+                    'Visits are free to cancel or reschedule up to 24 hours ahead. ' +
+                    'If someone may be hurt or in danger, call 911. Jenell, Red Desert Check-In';
                 // The confirmation page reads these back. They stay in this browser tab.
                 try {
-                    sessionStorage.setItem('rdc-call', JSON.stringify({ day: day.value, time: form.elements['Best time'].value }));
+                    sessionStorage.setItem('rdc-call', JSON.stringify({ day: day.value, time: when }));
                 } catch (err) { /* the confirmation page has a fallback */ }
                 btn.disabled = true;
                 btn.textContent = 'Sending...';
