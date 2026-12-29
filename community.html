@@ -9,12 +9,12 @@
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=2" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
     <link rel="manifest" href="/site.webmanifest?v=2" />
-    <title>Senior Resources in St. George & Washington County | Red Desert Check-In</title>
+    <title>Red Desert Check-In | Senior Resources in St. George, UT</title>
     <meta name="description"
         content="A free, local list of senior resources in St. George and Washington County, Utah: meals, transportation, Medicare help, veterans, dementia support, legal help, and scam reporting." />
         <meta property="og:type" content="website" />
     <meta property="og:url" content="https://reddesertcheckin.com/community.html" />
-    <meta property="og:title" content="Senior Resources in St. George &amp; Washington County | Red Desert Check-In" />
+    <meta property="og:title" content="Red Desert Check-In | Senior Resources in St. George, UT" />
     <meta property="og:description" content="A free, local list of senior resources in St. George and Washington County, Utah: meals, transportation, Medicare help, veterans, dementia support, legal help, and scam reporting." />
     <meta property="og:image" content="https://reddesertcheckin.com/images/category-seniors.jpg" />
     <meta property="og:site_name" content="Red Desert Check-In" />
@@ -401,28 +401,24 @@
 
 <body>
     <header class="site-header">
-        <div class="call-bar"><a href="tel:+18018916315">Call Jenell: <strong>(801) 891-6315</strong></a></div>
         <div class="wrap header-inner">
             <a class="brand" href="index.html" aria-label="Red Desert Check-In home"><img src="images/logoheader.png"
                     alt="Red Desert Check-In" width="220" height="66" /></a>
             <nav class="nav" aria-label="Main navigation">
                 <a href="index.html#services">Services</a>
-                <a href="test-and-connect.html">Test &amp; Connect</a>
-                <a href="community.html" aria-current="page">Community Board</a>
-                <a href="businesses.html">Businesses</a>
                 <a href="index.html#about">About</a>
                 <a href="index.html#faq">FAQ</a>
+                <a href="index.html#contact">Contact</a>
             </nav>
-            <a class="btn btn-primary header-cta" href="request.html">Request a Free Call</a>
-            <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+            <a class="btn btn-primary header-cta" href="request.html">Request a Free 15-Min Call</a>
+            <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false"
+                aria-controls="mobile-nav"><span></span><span></span><span></span></button>
         </div>
         <nav class="wrap mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
             <a href="index.html#services">Services</a>
-            <a href="test-and-connect.html">Test &amp; Connect</a>
-            <a href="community.html">Community Board</a>
-            <a href="businesses.html">Businesses</a>
             <a href="index.html#about">About</a>
             <a href="index.html#faq">FAQ</a>
+            <a href="index.html#contact">Contact</a>
             <a class="btn btn-primary" href="request.html">Request a Free 15-Min Call</a>
         </nav>
     </header>
@@ -1087,7 +1083,7 @@
                 <p class="lead">Tell me what is going on and I will help you figure out which of these fits, or whether
                     an in-person visit makes sense.</p>
                 <div class="actions">
-                    <a class="btn btn-primary" href="request.html">Request a Free Call</a>
+                    <a class="btn btn-primary" href="request.html">Request a Free 15-Min Call</a>
                     <a class="btn btn-secondary" href="index.html#services">See Services</a>
                 </div>
             </div>
@@ -1096,24 +1092,47 @@
 
     <footer class="footer">
         <div class="wrap">
-            <div class="footer-bottom" style="margin-top:0;border-top:0;padding-top:0">
-                <p><a style="display:inline" href="tel:+18018916315">(801) 891-6315</a> · &copy; 2026 Red Desert Check-In · Southern Utah · <a href="index.html"
-                        style="display:inline">Home</a></p>
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h4>Red Desert Check-In</h4>
+                    <p>Home safety and local check-ins<br>St. George &amp; Southern Utah</p>
+                </div>
+                <div>
+                    <h4>Services</h4>
+                    <a href="index.html#services">Home Safety Assessment</a>
+                    <a href="test-and-connect.html">Test &amp; Connect</a>
+                    <a href="index.html#recovery">After a Fall or Hospital Stay</a>
+                    <a href="home-watch.html">Seasonal Home Watch</a>
+                    <a href="businesses.html">Businesses</a>
+                </div>
+                <div>
+                    <h4>Free tools</h4>
+                    <a href="confidence.html">Care Confidence Assessment</a>
+                    <a href="homesafety.html">Home Safety Checkup</a>
+                    <a href="resources.html">Tools &amp; Printables</a>
+                    <a href="community.html">Community Board</a>
+                </div>
+                <div>
+                    <h4>Contact</h4>
+                    <span class="ph">[PLACEHOLDER: domain email, such as hello@reddesertcheckin.com]</span>
+                    <a href="https://www.instagram.com/reddesertcheckin/" target="_blank"
+                        rel="noopener noreferrer">@reddesertcheckin</a>
+                    <a href="resources/RDC-Partner-Flyer.pdf" target="_blank" rel="noopener">Partner flyer (PDF)</a>
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms of Service</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Red Desert Check-In · Southern Utah</p>
                 <p>Non-medical educational support only. Not emergency response. Not a replacement for 911.</p>
             </div>
         </div>
     </footer>
 
+    <div class="sticky-cta"><a class="btn btn-primary" href="request.html">Request a Free 15-Min Call</a></div>
+
     <script>
         (function () {
-            var toggle = document.getElementById('menu-toggle'), nav = document.getElementById('mobile-nav');
-            toggle.addEventListener('click', function () {
-                var open = !nav.classList.contains('is-open');
-                nav.classList.toggle('is-open', open);
-                toggle.setAttribute('aria-expanded', String(open));
-                toggle.textContent = open ? 'Close' : 'Menu';
-            });
-
             var q = document.getElementById('q'), cards = document.querySelectorAll('.note.res'),
                 groups = document.querySelectorAll('.board-group'), empty = document.getElementById('empty');
             q.addEventListener('input', function () {
@@ -1134,6 +1153,19 @@
                 var target = document.getElementById(location.hash.slice(1));
                 if (target) { window.addEventListener('load', function () { target.scrollIntoView({ behavior: 'instant', block: 'start' }); }); }
             }
+        }());
+    </script>
+    <script>
+        (function () {
+            var toggle = document.getElementById('menu-toggle'), nav = document.getElementById('mobile-nav');
+            function setOpen(open) {
+                nav.classList.toggle('is-open', open);
+                toggle.setAttribute('aria-expanded', String(open));
+                toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+            }
+            toggle.addEventListener('click', function () { setOpen(!nav.classList.contains('is-open')); });
+            nav.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setOpen(false); }); });
+            document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
         }());
     </script>
     <script data-goatcounter="https://reddesertcheckin.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

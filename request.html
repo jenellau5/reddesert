@@ -9,9 +9,10 @@
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=2" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
     <link rel="manifest" href="/site.webmanifest?v=2" />
-    <title>Request a Free Call | Red Desert Check-In</title>
+    <title>Red Desert Check-In | Request a Free 15-Min Call</title>
+    <meta property="og:title" content="Red Desert Check-In | Request a Free 15-Min Call" />
     <meta name="description"
-        content="Request a free 15-minute call with Red Desert Check-In. Tell me what you need and when works, and I will call you back within 24 hours." />
+        content="Request a free 15-minute call with Red Desert Check-In. Tell me what is worrying you and the best time to call, and I will call you the same or next business day." />
     <link rel="canonical" href="https://reddesertcheckin.com/request.html" />
     <link href="https://api.fontshare.com/v2/css?f[]=zodiak@600,700&display=swap" rel="stylesheet" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -179,27 +180,23 @@
 
 <body>
     <header class="site-header">
-        <div class="call-bar"><a href="tel:+18018916315">Call Jenell: <strong>(801) 891-6315</strong></a></div>
         <div class="wrap header-inner">
             <a class="brand" href="index.html" aria-label="Red Desert Check-In home"><img src="images/logoheader.png"
                     alt="Red Desert Check-In" width="220" height="66" /></a>
             <nav class="nav" aria-label="Main navigation">
                 <a href="index.html#services">Services</a>
-                <a href="test-and-connect.html">Test &amp; Connect</a>
-                <a href="community.html">Community Board</a>
-                <a href="businesses.html">Businesses</a>
                 <a href="index.html#about">About</a>
                 <a href="index.html#faq">FAQ</a>
+                <a href="index.html#contact">Contact</a>
             </nav>
-            <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+            <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false"
+                aria-controls="mobile-nav"><span></span><span></span><span></span></button>
         </div>
         <nav class="wrap mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
             <a href="index.html#services">Services</a>
-            <a href="test-and-connect.html">Test &amp; Connect</a>
-            <a href="community.html">Community Board</a>
-            <a href="businesses.html">Businesses</a>
             <a href="index.html#about">About</a>
             <a href="index.html#faq">FAQ</a>
+            <a href="index.html#contact">Contact</a>
         </nav>
     </header>
 
@@ -209,8 +206,8 @@
                 <div class="section-head">
                     <p class="eyebrow">Free 15-minute call</p>
                     <h1>Request a free call.</h1>
-                    <p class="lead">Tell me a little about what is going on and when is good for you. I will call you
-                        back within 24 hours to talk it through. No pressure and no sales pitch.</p>
+                    <p class="lead">Six quick things and you're done. I will call you the same or next business day. No
+                        pressure and no sales pitch.</p>
                 </div>
 
                 <div class="req-grid">
@@ -220,10 +217,11 @@
                         <input type="hidden" name="_template" value="table" />
                         <input type="hidden" name="_captcha" value="false" />
                         <input type="hidden" name="_next" value="https://reddesertcheckin.com/thankyou.html" />
-                        <input type="hidden" name="_autoresponse"
-                            value="Thank you for reaching out to Red Desert Check-In. I have your request and will call you within 24 hours to talk it through. If anything is urgent or someone may be hurt, call 911. - Jenell" />
+                        <input type="hidden" name="Asked about" id="req-service" value="General" />
                         <input type="text" name="_honey" class="req-honey" tabindex="-1" autocomplete="off"
                             aria-hidden="true" />
+
+                        <p class="best-for" id="req-about" hidden></p>
 
                         <div class="row">
                             <label class="field">Your name
@@ -235,86 +233,49 @@
                             </label>
                         </div>
 
-                        <label class="field">Email <span class="opt">(optional, for a confirmation)</span>
-                            <input type="email" name="email" maxlength="254" autocomplete="email" />
-                        </label>
-
-                        <fieldset>
-                            <legend>Who is this for?</legend>
-                            <div class="choices">
-                                <label><input type="radio" name="For" value="Myself" required /> Myself</label>
-                                <label><input type="radio" name="For" value="A parent or loved one" /> A parent or
-                                    loved one</label>
-                                <label><input type="radio" name="For" value="A client I work with" /> A client I work
-                                    with</label>
-                                <label><input type="radio" name="For" value="My business" /> My business</label>
-                            </div>
-                        </fieldset>
-
-                        <div class="row">
-                            <label class="field">Which service are you interested in?
-                                <select name="Service" id="req-service" required>
-                                    <option value="Not sure yet">Not sure yet, I just want to talk</option>
-                                    <option value="Home Safety Assessment" data-key="assessment">Home Safety Assessment
-                                    </option>
-                                    <option value="Home Safety Re-Check" data-key="recheck">Home Safety Re-Check
-                                    </option>
-                                    <option value="Test & Connect membership" data-key="testconnect">Test &amp; Connect
-                                        membership</option>
-                                    <option value="Check-In (one visit)" data-key="checkin">Check-In (one visit)
-                                    </option>
-                                    <option value="After a Fall or Hospital Stay" data-key="recovery">After a Fall or
-                                        Hospital Stay</option>
-                                    <option value="Seasonal Home Watch" data-key="homewatch">Seasonal Home Watch
-                                    </option>
-                                    <option value="Workplace Readiness Check-In" data-key="workplace">Workplace Readiness
-                                        Check-In (business)</option>
-                                </select>
-                            </label>
-                            <label class="field">City
-                                <select name="City" required>
-                                    <option value="">Choose one</option>
-                                    <option>St. George</option>
-                                    <option>Santa Clara</option>
-                                    <option>Washington</option>
-                                    <option>Hurricane</option>
-                                    <option>Somewhere else</option>
-                                </select>
-                            </label>
-                        </div>
-
-                        <label class="field">Preferred day for the call
-                            <input type="date" name="Preferred day" id="req-date" required />
-                            <span class="hint">Pick the day that works best. If it is flexible, say so in the notes
-                                below.</span>
-                        </label>
-
-                        <fieldset>
-                            <legend>Best time to call <span class="opt">(choose any)</span></legend>
-                            <div class="choices" id="req-times">
-                                <label><input type="checkbox" name="Best time" value="Morning (9 to 12)" />
-                                    Morning</label>
-                                <label><input type="checkbox" name="Best time" value="Afternoon (12 to 4)" />
-                                    Afternoon</label>
-                                <label><input type="checkbox" name="Best time" value="Evening (4 to 7)" />
-                                    Evening</label>
-                            </div>
-                            <p class="hint" id="req-times-msg" role="status"></p>
-                        </fieldset>
-
-                        <label class="field">How did you hear about me? <span class="opt">(optional)</span>
-                            <select name="Heard about us">
+                        <label class="field">City
+                            <select name="City" required>
                                 <option value="">Choose one</option>
-                                <option>Senior Resource Guide magnet</option>
-                                <option>Google</option>
-                                <option>Facebook or Instagram</option>
-                                <option>Friend or family</option>
-                                <option>Doctor, care team, or other professional</option>
-                                <option>Other</option>
+                                <option>St. George</option>
+                                <option>Santa Clara</option>
+                                <option>Washington</option>
+                                <option>Hurricane</option>
+                                <option>Somewhere else</option>
                             </select>
                         </label>
 
-                        <label class="field">Anything I should know? <span class="opt">(optional)</span>
+                        <fieldset>
+                            <legend>Best time to call</legend>
+                            <label class="field"><span class="opt">Day</span>
+                                <select name="Best day" id="req-day">
+                                    <option value="Same or next business day">Same or next business day</option>
+                                </select>
+                            </label>
+                            <div class="choices" style="margin-top:10px">
+                                <label><input type="radio" name="Best time" value="Morning (9 to 12)" required />
+                                    Morning</label>
+                                <label><input type="radio" name="Best time" value="Afternoon (12 to 4)" />
+                                    Afternoon</label>
+                                <label><input type="radio" name="Best time" value="Evening (4 to 7)" />
+                                    Evening</label>
+                            </div>
+                        </fieldset>
+
+                        <fieldset>
+                            <legend>What's worrying you? <span class="opt">(choose any)</span></legend>
+                            <div class="choices" id="req-worry">
+                                <label><input type="checkbox" name="Worry: fall" value="Yes" /> A fall</label>
+                                <label><input type="checkbox" name="Worry: hospital discharge" value="Yes" /> Coming home
+                                    from the hospital</label>
+                                <label><input type="checkbox" name="Worry: distance" value="Yes" /> I live too far
+                                    away</label>
+                                <label><input type="checkbox" name="Worry: other" value="Yes" id="req-other" /> Something
+                                    else</label>
+                            </div>
+                            <p class="hint" id="req-worry-msg" role="status"></p>
+                        </fieldset>
+
+                        <label class="field">Notes <span class="opt">(optional)</span>
                             <textarea name="Notes" maxlength="1500"
                                 placeholder="For example: Mom lives alone in Washington and I am out of state."></textarea>
                             <span class="hint">No need to share medical details here. We can talk about anything like
@@ -322,25 +283,24 @@
                         </label>
 
                         <div class="actions">
-                            <button class="btn btn-primary" type="submit" id="req-btn">Request My Free Call</button>
+                            <button class="btn btn-primary" type="submit" id="req-btn">Request a Free 15-Min Call</button>
                         </div>
                         <p class="hint">By sending this, you agree to be contacted about your request. A request is not
                             a confirmed appointment. <a href="privacy.html">Privacy Policy</a></p>
                     </form>
 
                     <aside class="req-side" aria-labelledby="next-heading">
-                        <h2 id="next-heading">What happens next</h2>
+                        <h2 id="next-heading">Rather pick an exact time?</h2>
+                        <p class="ph ph-block">[PLACEHOLDER: scheduler link]</p>
+                        <h2>What happens next</h2>
                         <ol>
-                            <li><strong>I call you within 24 hours</strong> at the time you picked, or as close as I
-                                can.</li>
+                            <li><strong>I call you the same or next business day,</strong> or on the day you picked.</li>
                             <li><strong>We talk for about 15 minutes</strong> about what is going on and what might
                                 help, even if that is not one of my services.</li>
                             <li><strong>If a visit makes sense,</strong> we set the day and time together on the call.
                             </li>
                         </ol>
-                        <p class="small-note">Rather call? <a href="tel:+18018916315">(801) 891-6315</a></p>
-                        <p class="small-note" style="margin-top:12px">Rather email? <a
-                                href="mailto:reddesertcheckin@gmail.com">reddesertcheckin@gmail.com</a></p>
+                        <p class="small-note">My call may come from a number you don't recognize, so please pick up.</p>
                         <p class="small-note" style="margin-top:12px"><strong>Not for emergencies.</strong> If someone
                             may be hurt or in danger, call 911.</p>
                     </aside>
@@ -351,9 +311,38 @@
 
     <footer class="footer">
         <div class="wrap">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h4>Red Desert Check-In</h4>
+                    <p>Home safety and local check-ins<br>St. George &amp; Southern Utah</p>
+                </div>
+                <div>
+                    <h4>Services</h4>
+                    <a href="index.html#services">Home Safety Assessment</a>
+                    <a href="test-and-connect.html">Test &amp; Connect</a>
+                    <a href="index.html#recovery">After a Fall or Hospital Stay</a>
+                    <a href="home-watch.html">Seasonal Home Watch</a>
+                    <a href="businesses.html">Businesses</a>
+                </div>
+                <div>
+                    <h4>Free tools</h4>
+                    <a href="confidence.html">Care Confidence Assessment</a>
+                    <a href="homesafety.html">Home Safety Checkup</a>
+                    <a href="resources.html">Tools &amp; Printables</a>
+                    <a href="community.html">Community Board</a>
+                </div>
+                <div>
+                    <h4>Contact</h4>
+                    <span class="ph">[PLACEHOLDER: domain email, such as hello@reddesertcheckin.com]</span>
+                    <a href="https://www.instagram.com/reddesertcheckin/" target="_blank"
+                        rel="noopener noreferrer">@reddesertcheckin</a>
+                    <a href="resources/RDC-Partner-Flyer.pdf" target="_blank" rel="noopener">Partner flyer (PDF)</a>
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms of Service</a>
+                </div>
+            </div>
             <div class="footer-bottom">
-                <p><a style="display:inline" href="tel:+18018916315">(801) 891-6315</a> · &copy; 2026 Red Desert Check-In · Southern Utah · <a href="privacy.html">Privacy</a> · <a
-                        href="terms.html">Terms</a></p>
+                <p>&copy; 2026 Red Desert Check-In · Southern Utah</p>
                 <p>Non-medical educational support only. Not emergency response. Not a replacement for 911.</p>
             </div>
         </div>
@@ -361,56 +350,75 @@
 
     <script>
         (function () {
-            var toggle = document.getElementById('menu-toggle'), nav = document.getElementById('mobile-nav');
-            function setOpen(open) {
-                nav.classList.toggle('is-open', open);
-                toggle.setAttribute('aria-expanded', String(open));
-                toggle.textContent = open ? 'Close' : 'Menu';
-            }
-            toggle.addEventListener('click', function () { setOpen(!nav.classList.contains('is-open')); });
-            document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
-        }());
-
-        (function () {
+            var LIVE = /^(www\.)?reddesertcheckin\.com$/.test(location.hostname);
             var form = document.getElementById('req-form');
-            var service = document.getElementById('req-service');
-            var date = document.getElementById('req-date');
+            var day = document.getElementById('req-day');
+            var btn = document.getElementById('req-btn');
+            var label = btn.textContent;
 
-            // Preselect the service from ?service=assessment etc.
-            var key = new URLSearchParams(location.search).get('service');
-            if (key) {
-                var match = service.querySelector('option[data-key="' + key + '"]');
-                if (match) service.value = match.value;
+            // Remember which page they came from, e.g. ?service=homewatch.
+            var SERVICES = {
+                assessment: 'Home Safety Assessment', recheck: 'Home Safety Re-Check', testconnect: 'Test & Connect',
+                checkin: 'One-visit trial ($70)', recovery: 'After a Fall or Hospital Stay',
+                homewatch: 'Seasonal Home Watch', workplace: 'Workplace Readiness Check-In'
+            };
+            var service = SERVICES[new URLSearchParams(location.search).get('service')];
+            if (service) {
+                document.getElementById('req-service').value = service;
+                var about = document.getElementById('req-about');
+                about.textContent = 'You are asking about: ' + service;
+                about.hidden = false;
+                if (/Watch|Workplace/.test(service)) document.getElementById('req-other').checked = true;
             }
 
-            // Earliest pickable day is tomorrow.
-            var t = new Date();
-            t.setDate(t.getDate() + 1);
-            date.min = t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0');
+            // Offer the next five business days.
+            var d = new Date();
+            for (var n = 0; n < 5;) {
+                d.setDate(d.getDate() + 1);
+                if (d.getDay() === 0 || d.getDay() === 6) continue;
+                day.add(new Option(d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })));
+                n++;
+            }
 
             form.addEventListener('submit', function (e) {
-                var times = form.querySelectorAll('#req-times input:checked');
-                var msg = document.getElementById('req-times-msg');
-                if (!times.length) {
+                var msg = document.getElementById('req-worry-msg');
+                if (!form.querySelector('#req-worry input:checked')) {
                     e.preventDefault();
-                    msg.textContent = 'Please choose at least one time of day.';
+                    msg.textContent = 'Please choose at least one.';
                     msg.style.color = 'var(--red)';
+                    form.querySelector('#req-worry input').focus();
                     return;
                 }
                 msg.textContent = '';
-                var name = form.querySelector('[name="Name"]').value.trim();
-                document.getElementById('req-subject').value = 'Free call request: ' + name + ' (' + service.value + ')';
-                var btn = document.getElementById('req-btn');
+                document.getElementById('req-subject').value = 'Free call request: ' + form.elements.Name.value.trim();
+                // The confirmation page reads these back. They stay in this browser tab.
+                try {
+                    sessionStorage.setItem('rdc-call', JSON.stringify({ day: day.value, time: form.elements['Best time'].value }));
+                } catch (err) { /* the confirmation page has a fallback */ }
                 btn.disabled = true;
                 btn.textContent = 'Sending...';
+                // On a preview copy, show the confirmation without sending an email.
+                if (!LIVE) { e.preventDefault(); location.href = 'thankyou.html'; }
             });
 
             // Re-enable the button if they come back with the browser's Back button.
             window.addEventListener('pageshow', function () {
-                var btn = document.getElementById('req-btn');
                 btn.disabled = false;
-                btn.textContent = 'Request My Free Call';
+                btn.textContent = label;
             });
+        }());
+    </script>
+    <script>
+        (function () {
+            var toggle = document.getElementById('menu-toggle'), nav = document.getElementById('mobile-nav');
+            function setOpen(open) {
+                nav.classList.toggle('is-open', open);
+                toggle.setAttribute('aria-expanded', String(open));
+                toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+            }
+            toggle.addEventListener('click', function () { setOpen(!nav.classList.contains('is-open')); });
+            nav.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setOpen(false); }); });
+            document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
         }());
     </script>
     <script data-goatcounter="https://reddesertcheckin.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

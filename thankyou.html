@@ -9,7 +9,8 @@
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=2" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
     <link rel="manifest" href="/site.webmanifest?v=2" />
-    <title>Request Received | Red Desert Check-In</title>
+    <title>Red Desert Check-In | Request Received</title>
+    <meta property="og:title" content="Red Desert Check-In | Request Received" />
     <meta name="description" content="Your Red Desert Check-In request was received. Here is what happens next." />
     <meta name="robots" content="noindex" />
     <link href="https://api.fontshare.com/v2/css?f[]=zodiak@400,500,700&display=swap" rel="stylesheet" />
@@ -52,23 +53,39 @@
     <header class="thanks-header"><a href="index.html"><img src="images/logoheader.png"
                 alt="Red Desert Check-In" /></a><a href="index.html">Back to RDC</a></header>
     <main class="thanks-shell">
+        <p class="ph ph-block">[DRAFT: confirmation message for Jenell to review]</p>
         <p class="eyebrow">Request received</p>
         <h1>Thank you. I have your request.</h1>
         <div class="thanks-intro">
             <img src="images/jenell.webp" alt="Jenell, founder of Red Desert Check-In" width="140" height="140" />
             <div>
-                <p><strong>I will call you within 24 hours.</strong> I will try to reach you on the day and time you
-                    picked. If anything changes before then, call <a style="white-space:nowrap" href="tel:+18018916315">(801) 891-6315</a> or email <a href="mailto:reddesertcheckin@gmail.com">reddesertcheckin@gmail.com</a>.</p>
+                <p><strong>I will call you the same or next business day,</strong> or on the day you picked.</p>
                 <p>I'm Jenell. I'm a certified Senior Home Safety Specialist® (SHSS), EMD and CPR certified, with about
                     10 years in medical alert response.</p>
             </div>
         </div>
 
+        <section class="thanks-card" aria-labelledby="call-heading">
+            <h2 id="call-heading">Your free call</h2>
+            <dl class="call-facts">
+                <dt>Date</dt>
+                <dd id="call-day">Same or next business day</dd>
+                <dt>Time</dt>
+                <dd id="call-time">The time of day you picked</dd>
+                <dt>Length</dt>
+                <dd>About 15 minutes</dd>
+            </dl>
+            <p><strong>What happens on the call.</strong> You tell me what is going on and what worries you most. I tell
+                you what might help, what it costs, and whether a visit makes sense. If it does, we pick the day and time
+                together. If it doesn't, I will say so.</p>
+            <p><strong>Please pick up.</strong> My call may come from a number you don't recognize.</p>
+            <p><strong>Need to change it?</strong> <a href="request.html">Send a new request</a> with a better day or time. Visits are also free to cancel or
+                reschedule up to 24 hours ahead.</p>
+        </section>
+
         <section class="thanks-card" aria-labelledby="expect-heading">
-            <h2 id="expect-heading">What to expect</h2>
+            <h2 id="expect-heading">If we schedule a visit</h2>
             <ol class="next-steps">
-                <li><strong>A call within 24 hours.</strong> We talk for about 15 minutes, and if a visit makes
-                    sense, we pick the day and time together.</li>
                 <li><strong>A reminder the day before.</strong> So nobody is caught off guard.</li>
                 <li><strong>The visit.</strong> I arrive on time, introduce myself, and keep things relaxed. Nothing is
                     sold and nothing is repaired.</li>
@@ -85,12 +102,20 @@
                     note</button><a class="btn btn-secondary" href="index.html">Back to the homepage</a></div>
         </section>
 
-        <p class="small-note" style="margin-top:2rem">Questions before then? Email <a
-                href="mailto:reddesertcheckin@gmail.com">reddesertcheckin@gmail.com</a>.</p>
+        <p class="small-note" style="margin-top:2rem">Questions before then? Save them for the call, or <a href="request.html">send a new request</a> with a note.</p>
         <p class="small-note">Non-medical educational support only. Not emergency response. Not a replacement for 911.
         </p>
     </main>
     <script>
+        // Fill in the day and time picked on the request form.
+        try {
+            var call = JSON.parse(sessionStorage.getItem('rdc-call'));
+            if (call) {
+                document.getElementById('call-day').textContent = call.day;
+                document.getElementById('call-time').textContent = call.time;
+            }
+        } catch (err) { /* keep the general wording */ }
+
         document.getElementById('copy-note').addEventListener('click', function () {
             var btn = this, text = document.getElementById('share-note').textContent;
             navigator.clipboard.writeText(text).then(function () {
