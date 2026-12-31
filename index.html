@@ -63,16 +63,29 @@
         <section class="hero">
             <div class="wrap hero-grid">
                 <div>
-                    <p class="eyebrow">Home safety checks · St. George, Utah</p>
+                    <p class="eyebrow">Home safety and check-ins · St.&nbsp;George</p>
                     <h1>Can't be there to check on Mom or Dad?</h1>
-                    <p class="lead">I'm Jenell, a certified Senior Home Safety Specialist®. I walk through the home in
-                        person and send you a written report the same day, so you know what to fix first. A Home Safety
-                        Assessment is $175 and takes about 90 minutes.</p>
-                    <div class="actions hero-actions">
-                        <a class="btn btn-primary" href="request.html">Request a Free 15-Min Call</a>
-                        <a class="text-link" href="#services">See Services</a>
+                    <div class="hero-intro">
+                        <img src="images/jenell.webp" alt="Jenell, owner of Red Desert Check-In" width="72" height="72" />
+                        <p class="lead">I'm Jenell, a certified Senior Home Safety Specialist®. I go in person, then
+                            tell you what I saw.</p>
                     </div>
-                    <p class="area-note">Serving St. George, Santa Clara, Washington, and Hurricane. Non-medical.</p>
+                    <div class="hero-paths">
+                        <a class="hero-path" href="#services">
+                            <strong>Is the home safe?</strong>
+                            <span>Home Safety Assessment with a same-day report</span>
+                            <b>$175</b>
+                        </a>
+                        <a class="hero-path" href="#test-connect">
+                            <strong>How are they doing?</strong>
+                            <span>One 30-minute visit with a written update</span>
+                            <b>$70</b>
+                        </a>
+                    </div>
+                    <div class="actions hero-actions">
+                        <a class="btn btn-primary" id="hero-cta" href="request.html">Request a Free 15-Min Call</a>
+                    </div>
+                    <p class="area-note">Serving St. George, Santa Clara, Washington, and Hurricane, Utah. Non-medical.</p>
                 </div>
                 <div class="hero-photo"><img src="images/checkin-door.webp"
                         alt="Arriving at the front door of a home for a check-in visit" width="900" height="700"
@@ -113,14 +126,17 @@
                     <div class="card reason">
                         <h3>There was a fall, or a close call</h3>
                         <p>You want to know what in the home needs to change before it happens again.</p>
+                        <a class="text-link" href="#recovery">After a Fall visit, $265</a>
                     </div>
                     <div class="card reason">
                         <h3>They just came home from the hospital</h3>
                         <p>The first two weeks are when small things get missed. You want someone to look in.</p>
+                        <a class="text-link" href="#recovery">Hospital Stay visit, $265</a>
                     </div>
                     <div class="card reason">
                         <h3>You live too far away to stop by</h3>
                         <p>Phone calls only tell you so much. You want a real update from someone who was there.</p>
+                        <a class="text-link" href="#test-connect">Try one visit, $70</a>
                     </div>
                 </div>
             </div>
@@ -166,9 +182,46 @@
                     </article>
                 </div>
 
-                <h2 class="svc-heading" id="ongoing">Ongoing options</h2>
-                <p class="lead">After the first visit, some families want someone to keep checking in. These are
-                    optional.</p>
+                <figure class="sample" id="sample-report" aria-labelledby="h-sample">
+                    <figcaption class="sample-head">
+                        <h3 id="h-sample">What the report tells you</h3>
+                        <p>This is a shortened example. The home, scores and findings are made up. Your report comes
+                            from the Age Safe® app and also includes scores by area and photos, with your
+                            permission.</p>
+                    </figcaption>
+                    <div class="sample-page">
+                        <p class="sample-tag">Sample report</p>
+                        <div class="sample-scores">
+                            <div>
+                                <span>Home Score today</span>
+                                <strong>62</strong>
+                            </div>
+                            <div class="after">
+                                <span>After all the fixes</span>
+                                <strong>91</strong>
+                            </div>
+                        </div>
+                        <p class="sample-note"><strong>Note from Jenell:</strong> The home is well kept and she knows it
+                            by heart. The bathroom is my main concern. Start there this week.</p>
+                        <ol class="sample-list">
+                            <li><span class="pri high">Fix first</span>
+                                <div><strong>No grab bar at the shower</strong>She holds the towel bar to step out. It
+                                    isn't made to hold her weight.</div>
+                            </li>
+                            <li><span class="pri med">Fix soon</span>
+                                <div><strong>Dark hallway at night</strong>There is no light between the bed and the
+                                    bathroom. A plug-in night light would help.</div>
+                            </li>
+                            <li><span class="pri low">When you can</span>
+                                <div><strong>House number is hard to see</strong>Larger numbers would help an ambulance
+                                    find the home faster.</div>
+                            </li>
+                        </ol>
+                    </div>
+                </figure>
+
+                <h2 class="svc-heading" id="ongoing">Other ways I can help</h2>
+                <p class="lead">You don't need an assessment first for these, except the Re-Check.</p>
                 <div class="svc-grid">
                     <article class="card svc" id="test-connect">
                         <div class="svc-photo"><img src="images/category-seniors.jpg"
@@ -184,6 +237,9 @@
                                 alert button. A working button matters. So does having someone stop by.</p>
                             <p class="best-for"><strong>Try it first:</strong> one 30-minute visit is $70. If it goes
                                 well, move to monthly visits at $59.</p>
+                            <div class="actions">
+                                <a class="btn btn-secondary" href="request.html?service=checkin">Ask About One Visit</a>
+                            </div>
                             <a class="text-link" href="test-and-connect.html">See how it works and other schedules</a>
                         </div>
                     </article>
@@ -213,6 +269,10 @@
                             </div>
                             <p class="desc">A fall-focused version of the Home Safety Assessment, a medical alert and
                                 emergency contact review, and two 45-minute follow-up visits during recovery.</p>
+                            <div class="actions">
+                                <a class="btn btn-primary" href="request.html?service=recovery">Request a Free 15-Min
+                                    Call</a>
+                            </div>
                         </div>
                     </article>
 
@@ -433,7 +493,7 @@
             </div>
             <div class="footer-bottom">
                 <p>&copy; 2026 Red Desert Check-In · Southern Utah</p>
-                <p>Non-medical educational support only. Not emergency response. Not a replacement for 911.</p>
+                <p>Non-medical. Not emergency response. Not a replacement for 911.</p>
             </div>
         </div>
     </footer>
@@ -443,6 +503,13 @@
     <script>
         (function () {
             var toggle = document.getElementById('menu-toggle'), nav = document.getElementById('mobile-nav');
+            // Hide the bottom bar while the same button is already on screen
+            var bar = document.querySelector('.sticky-cta'), hero = document.getElementById('hero-cta');
+            if (bar && hero && 'IntersectionObserver' in window) {
+                new IntersectionObserver(function (e) {
+                    bar.classList.toggle('is-hidden', e[0].isIntersecting);
+                }).observe(hero);
+            }
             function setOpen(open) {
                 nav.classList.toggle('is-open', open);
                 toggle.setAttribute('aria-expanded', String(open));
