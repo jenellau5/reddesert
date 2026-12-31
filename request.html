@@ -216,14 +216,8 @@
                     with your name, phone number, city, and the best time to call. I will call you the same or next business day.</p>
 
                 <div class="req-grid">
-                    <form class="req-form" id="req-form" action="https://formsubmit.co/reddesertcheckin@gmail.com"
+                    <form class="req-form" id="req-form" action="https://script.google.com/macros/s/AKfycbzFZeHFN_limxwStQGjeRHGanpPc4RMsEs2JGJXpJpObReXsl8u6oOp1QenY7Qz36u6/exec"
                         method="POST">
-                        <input type="hidden" name="_subject" id="req-subject" value="New free call request" />
-                        <input type="hidden" name="_template" value="table" />
-                        <!-- Keep FormSubmit's robot check on: it does not send the automatic email without it. -->
-                        <input type="hidden" name="_autoresponse" id="req-reply"
-                            value="Thank you for reaching out to Red Desert Check-In. I have your request and will call you the same or next business day. My call may come from a number you don't recognize, so please pick up. If someone may be hurt or in danger, call 911. Jenell, Red Desert Check-In" />
-                        <input type="hidden" name="_next" value="https://reddesertcheckin.com/thankyou.html" />
                         <input type="hidden" name="Asked about" id="req-service" value="General" />
                         <input type="text" name="_honey" class="req-honey" tabindex="-1" autocomplete="off"
                             aria-hidden="true" />
@@ -276,12 +270,12 @@
                         <fieldset>
                             <legend>What's worrying you? <span class="opt">(choose any)</span></legend>
                             <div class="choices" id="req-worry">
-                                <label><input type="checkbox" name="Worry: fall" value="Yes" /> A fall</label>
-                                <label><input type="checkbox" name="Worry: hospital discharge" value="Yes" /> Coming home
+                                <label><input type="checkbox" name="Worry" value="A fall" /> A fall</label>
+                                <label><input type="checkbox" name="Worry" value="Coming home from the hospital" /> Coming home
                                     from the hospital</label>
-                                <label><input type="checkbox" name="Worry: distance" value="Yes" /> I live too far
+                                <label><input type="checkbox" name="Worry" value="I live too far away" /> I live too far
                                     away</label>
-                                <label><input type="checkbox" name="Worry: other" value="Yes" id="req-other" /> Something
+                                <label><input type="checkbox" name="Worry" value="Something else" id="req-other" /> Something
                                     else</label>
                             </div>
                             <p class="hint" id="req-worry-msg" role="status"></p>
@@ -297,7 +291,7 @@
                         <div class="actions">
                             <button class="btn btn-primary" type="submit" id="req-btn">Request a Free 15-Min Call</button>
                         </div>
-                        <p class="hint">The next screen may ask you to check a box to show you are not a robot.</p>
+                        <div class="best-for" id="req-error" role="alert" tabindex="-1" hidden></div>
                         <p class="hint">By sending this, you agree to be contacted about your request. A request is not
                             a confirmed appointment. <a href="privacy.html">Privacy Policy</a></p>
                     </form>
@@ -392,32 +386,51 @@
                 n++;
             }
 
+            // Send to the Google script and wait for its answer, so nobody sees "thank you" for a lost request.
+            function send() {
+                var data = new URLSearchParams(new FormData(form));
+                data.set('Worry', [].map.call(form.querySelectorAll('#req-worry input:checked'), function (i) { return i.value; }).join(', '));
+                var stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, 30000);
+                return fetch(form.action, { method: 'POST', body: data, signal: stop.signal })
+                    .then(function (res) { return res.json(); })
+                    .finally(function () { clearTimeout(timer); });
+            }
+
+            function showError() {
+                var box = document.getElementById('req-error'), f = form.elements;
+                var body = 'Name: ' + f.Name.value + '\nPhone: ' + f.Phone.value + '\nCity: ' + f.City.value +
+                    '\nBest time to call: ' + day.value + ', ' + f['Best time'].value + '\nWhat is worrying me: ' +
+                    [].map.call(form.querySelectorAll('#req-worry input:checked'), function (i) { return i.value; }).join(', ') + '\nNotes: ' + f.Notes.value;
+                box.innerHTML = '<strong>I could not confirm your request went through.</strong> Please <a>email it to me instead</a> at reddesertcheckin@gmail.com. Your answers are already filled in.';
+                box.querySelector('a').href = 'mailto:reddesertcheckin@gmail.com?subject=Free%20call%20request&body=' + encodeURIComponent(body);
+                box.hidden = false;
+                box.focus();
+                btn.disabled = false;
+                btn.textContent = label;
+            }
+
             form.addEventListener('submit', function (e) {
+                e.preventDefault();
                 var msg = document.getElementById('req-worry-msg');
                 if (!form.querySelector('#req-worry input:checked')) {
-                    e.preventDefault();
                     msg.textContent = 'Please choose at least one.';
                     msg.style.color = 'var(--red)';
                     form.querySelector('#req-worry input').focus();
                     return;
                 }
                 msg.textContent = '';
-                document.getElementById('req-subject').value = 'Free call request: ' + form.elements.Name.value.trim();
-                var when = form.elements['Best time'].value;
-                document.getElementById('req-reply').value = 'Hi ' + form.elements.Name.value.trim() + ', thank you for reaching out to Red Desert Check-In. I have your request for a free 15-minute call. ' +
-                    'Day: ' + day.value + '. Time: ' + when + '. ' +
-                    'On the call, you tell me what is going on, and I tell you what might help, what it costs, and whether a visit makes sense. ' +
-                    'My call may come from a number you don\'t recognize, so please pick up. ' +
-                    'Visits are free to cancel or reschedule up to 24 hours ahead. ' +
-                    'If someone may be hurt or in danger, call 911. Jenell, Red Desert Check-In';
-                // The confirmation page reads these back. They stay in this browser tab.
-                try {
-                    sessionStorage.setItem('rdc-call', JSON.stringify({ day: day.value, time: when }));
-                } catch (err) { /* the confirmation page has a fallback */ }
+                document.getElementById('req-error').hidden = true;
                 btn.disabled = true;
                 btn.textContent = 'Sending...';
                 // On a preview copy, show the confirmation without sending an email.
-                if (!LIVE) { e.preventDefault(); location.href = 'thankyou.html'; }
+                (LIVE ? send() : Promise.resolve({ ok: true, confirmed: true })).then(function (res) {
+                    if (!res.ok) throw new Error(res.error);
+                    // The confirmation page reads these back. They stay in this browser tab.
+                    try {
+                        sessionStorage.setItem('rdc-call', JSON.stringify({ day: day.value, time: form.elements['Best time'].value, confirmed: res.confirmed }));
+                    } catch (err) { /* the confirmation page has a fallback */ }
+                    location.href = 'thankyou.html';
+                }).catch(showError);
             });
 
             // Re-enable the button if they come back with the browser's Back button.
