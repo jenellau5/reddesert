@@ -83,24 +83,7 @@
                 reschedule up to 24 hours ahead.</p>
         </section>
 
-        <section class="thanks-card" aria-labelledby="expect-heading">
-            <h2 id="expect-heading">If we schedule a visit</h2>
-            <ol class="next-steps">
-                <li><strong>A reminder the day before.</strong> So nobody is caught off guard.</li>
-                <li><strong>The visit.</strong> I arrive on time, introduce myself, and keep things relaxed. Nothing is
-                    sold and nothing is repaired.</li>
-                <li><strong>Your update.</strong> Check-ins get a written update after the visit. Home safety
-                    assessments come with an Age Safe® Home Score™ and report the same day.</li>
-            </ol>
-        </section>
-
-        <section class="thanks-card" aria-labelledby="share-heading">
-            <h2 id="share-heading">A note to share with your loved one</h2>
-            <p>Visits go best when your loved one knows who is coming and why. Feel free to send or read them this:</p>
-            <p class="share-note" id="share-note">Jenell from Red Desert Check-In is coming by to visit. Jenell is local, friendly, and here to help us make sure things at home are going well. Nothing will be sold, and nothing will be changed without asking you first. Jenell will say hello, look around with you, and let me know how things are. If you have any questions, call me.</p>
-            <div class="thanks-actions"><button class="btn btn-primary" type="button" id="copy-note">Copy the
-                    note</button><a class="btn btn-secondary" href="index.html">Back to the homepage</a></div>
-        </section>
+        <div class="thanks-actions"><a class="btn btn-secondary" href="index.html">Back to the homepage</a></div>
 
         <p class="small-note" style="margin-top:2rem">Questions before then? Save them for the call, or <a href="request.html">send a new request</a> with a note.</p>
         <p class="small-note">Non-medical educational support only. Not emergency response. Not a replacement for 911.
@@ -116,14 +99,6 @@
                 if (call.confirmed === false) document.getElementById('call-email').hidden = true;
             }
         } catch (err) { /* keep the general wording */ }
-
-        document.getElementById('copy-note').addEventListener('click', function () {
-            var btn = this, text = document.getElementById('share-note').textContent;
-            navigator.clipboard.writeText(text).then(function () {
-                btn.textContent = 'Copied';
-                setTimeout(function () { btn.textContent = 'Copy the note'; }, 2000);
-            }).catch(function () { btn.textContent = 'Select and copy the note above'; });
-        });
     </script>
     <script data-goatcounter="https://reddesertcheckin.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
