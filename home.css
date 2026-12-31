@@ -2205,7 +2205,7 @@ p {
 .hero-intro img { width: 72px; height: 72px; flex: none; border-radius: 50%; object-fit: cover; object-position: 50% 12%; }
 .hero-intro .lead { margin: 0; }
 .hero-paths { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; }
-.hero-path { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 16px 18px; background: var(--surface); border: 1px solid var(--line-warm); border-radius: 16px; color: var(--ink); text-decoration: none; }
+.hero-path { display: grid; grid-template-columns: 1fr auto; align-content: start; gap: 2px 12px; padding: 16px 18px; background: var(--surface); border: 1px solid var(--line-warm); border-radius: 16px; color: var(--ink); text-decoration: none; }
 .hero-path:hover, .hero-path:focus-visible { border-color: var(--red); }
 .hero-path strong { font-size: 17px; }
 .hero-path span { grid-column: 1 / -1; grid-row: 2; font-size: 15px; line-height: 1.4; color: var(--ink-soft); }
@@ -2250,4 +2250,17 @@ p {
     .hero-path { padding: 13px 16px; }
     .sample-page { padding: 20px 18px; }
     .sample-list li { grid-template-columns: 1fr; gap: 8px; }
+}
+
+/* Test & Connect: schedules at a glance */
+.plan-list { list-style: none; margin: 0 0 14px; padding: 0; }
+.plan-list li { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-top: 1px solid var(--line); font-size: 16px; }
+.plan-list li:last-child { border-bottom: 1px solid var(--line); }
+.plan-list span { color: var(--red); font-weight: 600; white-space: nowrap; }
+#assessment, #test-connect, #recovery { scroll-margin-top: 90px; }
+.svc-title + .desc { margin-top: 10px; }
+@media (min-width: 821px) {
+    #recheck + .svc-wide .svc-photo { position: relative; }
+    #recheck + .svc-wide .svc-photo img { position: absolute; inset: 0; min-height: 0; }
+    #recheck + .svc-wide { min-height: 220px; }
 }
