@@ -46,6 +46,180 @@
             text-decoration: none;
             font-weight: 600;
         }
+
+        /* Form styles, same as request.html */
+        .req-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+            gap: 32px;
+            align-items: start;
+        }
+
+        .req-form {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: clamp(22px, 4vw, 36px);
+            display: grid;
+            gap: 20px;
+        }
+
+        .req-form .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .req-form label,
+        .req-form legend {
+            font-size: .95rem;
+            font-weight: 600;
+        }
+
+        .req-form label.field {
+            display: grid;
+            gap: 6px;
+        }
+
+        .req-form .opt {
+            font-weight: 400;
+            color: var(--ink-soft);
+        }
+
+        .req-form input[type=text],
+        .req-form input[type=tel],
+        .req-form input[type=email],
+        .req-form input[type=date],
+        .req-form select,
+        .req-form textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1.5px solid var(--line-warm);
+            border-radius: 10px;
+            font: 400 1rem var(--sans);
+            color: var(--ink);
+            background: #fff;
+        }
+
+        .req-form textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .req-form input:focus,
+        .req-form select:focus,
+        .req-form textarea:focus {
+            outline: 2px solid var(--red);
+            outline-offset: 1px;
+            border-color: var(--red);
+        }
+
+        .req-form fieldset {
+            border: 0;
+            margin: 0;
+            padding: 0;
+        }
+
+        .req-form legend {
+            margin-bottom: 8px;
+        }
+
+        .choices {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .choices label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 14px;
+            border: 1.5px solid var(--line-warm);
+            border-radius: 999px;
+            background: #fff;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .choices input {
+            accent-color: var(--red);
+            width: 18px;
+            height: 18px;
+            margin: 0;
+        }
+
+        .choices label:has(input:checked) {
+            border-color: var(--red);
+            background: var(--bg-alt);
+        }
+
+        .hint {
+            font-size: .88rem;
+            color: var(--ink-soft);
+            margin: 4px 0 0;
+            font-weight: 400;
+        }
+
+        .req-honey {
+            position: absolute;
+            left: -9999px;
+        }
+
+        .req-side {
+            background: var(--bg-alt);
+            border-radius: var(--radius);
+            padding: clamp(22px, 4vw, 30px);
+        }
+
+        .req-side h2 {
+            font-size: 1.4rem;
+            margin-top: 0;
+        }
+
+        .req-side ol {
+            padding-left: 1.2rem;
+            margin: 0 0 18px;
+            display: grid;
+            gap: 10px;
+        }
+
+        .req-side .small-note {
+            font-size: .9rem;
+            color: var(--ink-soft);
+            margin: 0;
+        }
+
+        @media (max-width: 860px) {
+            .req-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .req-form .row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .req-form.visit-form {
+            padding: 0;
+            border: 0;
+            box-shadow: none;
+            background: none;
+        }
+
+        .visit-form h3 {
+            margin: 1.8rem 0 .8rem;
+            padding-top: 1.2rem;
+            border-top: 1px solid var(--line);
+            font-size: 1.15rem;
+        }
+
+        .visit-form h3:first-of-type {
+            margin-top: 1rem;
+        }
     </style>
 </head>
 
@@ -64,6 +238,109 @@
                 <p>I will be the one at the door, at the day and time we set together.</p>
             </div>
         </div>
+
+        <section class="thanks-card" aria-labelledby="details-heading">
+            <h2 id="details-heading">Visit details</h2>
+            <p>Please fill this out before the visit. It takes about 3 minutes.</p>
+            <form class="req-form visit-form" id="visit-form" action="https://script.google.com/macros/s/AKfycbzFZeHFN_limxwStQGjeRHGanpPc4RMsEs2JGJXpJpObReXsl8u6oOp1QenY7Qz36u6/exec" method="POST">
+                <input type="hidden" name="Form" value="visit" />
+                <input type="text" name="_honey" class="req-honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+                <h3>You</h3>
+                <div class="row">
+                    <label class="field">Your name
+                        <input type="text" name="Name" required maxlength="80" autocomplete="name" />
+                    </label>
+                    <label class="field">Phone number
+                        <input type="tel" name="Phone" required maxlength="25" autocomplete="tel" />
+                    </label>
+                </div>
+                <div class="row">
+                    <label class="field">Email
+                        <input type="email" name="email" required maxlength="254" autocomplete="email" />
+                    </label>
+                    <label class="field">Visit day and time <span class="opt">(optional)</span>
+                        <input type="text" name="Visit day and time" maxlength="120" placeholder="Tuesday at 10" />
+                    </label>
+                </div>
+
+                <h3>Who I am visiting</h3>
+                <div class="row">
+                    <label class="field">Their name
+                        <input type="text" name="Client name" required maxlength="120" />
+                    </label>
+                    <label class="field">Your relationship to them
+                        <input type="text" name="Relationship" required maxlength="80" placeholder="Daughter, or this is for me" />
+                    </label>
+                </div>
+                <div class="row">
+                    <label class="field">Home address
+                        <input type="text" name="Address" required maxlength="200" />
+                    </label>
+                    <label class="field">City
+                        <input type="text" name="City" required maxlength="80" />
+                    </label>
+                </div>
+
+                <fieldset>
+                    <legend>Do they know I am coming, and are they okay with it?</legend>
+                    <div class="choices">
+                        <label><input type="radio" name="Knows about visit" value="Yes" required /> Yes</label>
+                        <label><input type="radio" name="Knows about visit" value="Not yet" /> Not yet</label>
+                    </div>
+                </fieldset>
+
+                <h3>Emergency contact</h3>
+                <p class="hint">Someone other than you, if possible.</p>
+                <div class="row">
+                    <label class="field">Name
+                        <input type="text" name="Emergency contact" required maxlength="120" />
+                    </label>
+                    <label class="field">Phone number
+                        <input type="tel" name="Emergency phone" required maxlength="25" />
+                    </label>
+                </div>
+                <div class="row">
+                    <label class="field">Relationship to them
+                        <input type="text" name="Emergency relationship" required maxlength="80" />
+                    </label>
+                    <label class="field">Email the report to someone else too? <span class="opt">(optional)</span>
+                        <input type="email" name="Also send report to" maxlength="254" />
+                    </label>
+                </div>
+
+                <h3>The home</h3>
+                <fieldset>
+                    <legend>How will I get in?</legend>
+                    <div class="choices">
+                        <label><input type="radio" name="Getting in" value="Someone lets me in" required /> Someone lets me in</label>
+                        <label><input type="radio" name="Getting in" value="Key" /> Key</label>
+                        <label><input type="radio" name="Getting in" value="Lockbox or code" /> Lockbox or code</label>
+                    </div>
+                    <p class="hint"><strong>Please don't write codes here.</strong> I will ask you for them privately.</p>
+                </fieldset>
+                <fieldset>
+                    <legend>Do they have a medical alert?</legend>
+                    <div class="choices">
+                        <label><input type="radio" name="Medical alert" value="No" required /> No</label>
+                        <label><input type="radio" name="Medical alert" value="Yes" /> Yes</label>
+                        <label><input type="radio" name="Medical alert" value="Not sure" /> Not sure</label>
+                    </div>
+                </fieldset>
+                    <label class="field">Medical alert company <span class="opt">(optional)</span>
+                        <input type="text" name="Medical alert company" maxlength="80" />
+                    </label>
+                <label class="field">Pets, hazards, or anything I should know <span class="opt">(optional)</span>
+                    <textarea name="Notes" maxlength="1500"></textarea>
+                    <span class="hint">No need to share medical details here.</span>
+                </label>
+
+                <div class="actions"><button class="btn btn-primary" type="submit" id="visit-btn">Send visit details</button></div>
+                <div class="best-for" id="visit-error" role="alert" tabindex="-1" hidden><strong>I could not confirm your details went through.</strong> Your answers are still here. Please try again, or email me at <a href="mailto:reddesertcheckin@gmail.com?subject=Visit%20details">reddesertcheckin@gmail.com</a>.</div>
+                <p class="hint">I use this only to plan and carry out the visit. You will go over and sign the Client Agreement separately. <a href="privacy.html">Privacy Policy</a></p>
+            </form>
+            <div class="best-for" id="visit-done" role="status" tabindex="-1" hidden><strong>Thank you. I have your visit details.</strong> <span id="visit-email">A confirmation is on its way to your email.</span></div>
+        </section>
 
         <section class="thanks-card" aria-labelledby="expect-heading">
             <h2 id="expect-heading">What to expect</h2>
@@ -89,6 +366,37 @@
         </p>
     </main>
     <script>
+        (function () {
+            var LIVE = /^(www\.)?reddesertcheckin\.com$/.test(location.hostname);
+            var form = document.getElementById('visit-form'), btn = document.getElementById('visit-btn'),
+                error = document.getElementById('visit-error'), done = document.getElementById('visit-done');
+            function send() {
+                var stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, 30000);
+                return fetch(form.action, { method: 'POST', body: new URLSearchParams(new FormData(form)), signal: stop.signal })
+                    .then(function (res) { return res.json(); })
+                    .finally(function () { clearTimeout(timer); });
+            }
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                error.hidden = true;
+                btn.disabled = true;
+                btn.textContent = 'Sending...';
+                // On a preview copy, show the thank you without sending an email.
+                (LIVE ? send() : Promise.resolve({ ok: true, form: 'visit', confirmed: true })).then(function (res) {
+                    if (!res.ok || res.form !== 'visit') throw new Error(res.error);
+                    if (res.confirmed === false) document.getElementById('visit-email').hidden = true;
+                    form.hidden = true;
+                    done.hidden = false;
+                    done.focus();
+                }).catch(function () {
+                    error.hidden = false;
+                    error.focus();
+                    btn.disabled = false;
+                    btn.textContent = 'Send visit details';
+                });
+            });
+        }());
+
         document.getElementById('copy-note').addEventListener('click', function () {
             var btn = this, text = document.getElementById('share-note').textContent;
             navigator.clipboard.writeText(text).then(function () {
